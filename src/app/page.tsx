@@ -10,7 +10,6 @@ import { GroceryList } from "@/components/GroceryList";
 import { RecipeList } from "@/components/RecipeList";
 import { RecipeView } from "@/components/RecipeView";
 import { CreateRecipeForm } from "@/components/CreateRecipeForm";
-import { IntelligentSuggestions } from "@/components/IntelligentSuggestions";
 import { GenerateRecipeDialog } from "@/components/GenerateRecipeDialog";
 
 const initialRecipes: Recipe[] = [
@@ -141,17 +140,12 @@ export default function MealPrepPalPage() {
         <Header />
         <main className="flex-grow p-4 md:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            <div className="lg:col-span-2 flex flex-col space-y-8">
+            <div className="lg:col-span-2">
               <RecipeList
                 recipes={recipes}
                 onSelectRecipe={setSelectedRecipe}
                 onOpenCreateRecipe={() => { setGeneratedRecipeData(undefined); setCreateRecipeOpen(true); }}
                 onOpenGenerateRecipe={() => setGenerateRecipeOpen(true)}
-              />
-              <IntelligentSuggestions
-                recipes={recipes}
-                groceryList={groceryList}
-                onAddSuggestion={handleAddGroceryItem}
               />
             </div>
 
