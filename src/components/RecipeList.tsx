@@ -1,6 +1,6 @@
 "use client";
 
-import { BookHeart, Plus } from "lucide-react";
+import { BookHeart, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RecipeCard } from "@/components/RecipeCard";
@@ -10,12 +10,14 @@ interface RecipeListProps {
   recipes: Recipe[];
   onSelectRecipe: (recipe: Recipe) => void;
   onOpenCreateRecipe: () => void;
+  onOpenGenerateRecipe: () => void;
 }
 
 export function RecipeList({
   recipes,
   onSelectRecipe,
   onOpenCreateRecipe,
+  onOpenGenerateRecipe,
 }: RecipeListProps) {
   return (
     <Card className="shadow-lg">
@@ -24,10 +26,16 @@ export function RecipeList({
           <BookHeart className="w-6 h-6" />
           <span>My Recipes</span>
         </CardTitle>
-        <Button onClick={onOpenCreateRecipe}>
-          <Plus className="w-4 h-4 mr-2" />
-          New Recipe
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button onClick={onOpenCreateRecipe} variant="outline">
+            <Plus className="w-4 h-4 mr-2" />
+            New Recipe
+          </Button>
+           <Button onClick={onOpenGenerateRecipe}>
+            <Sparkles className="w-4 h-4 mr-2" />
+            Generate Recipe
+          </Button>
+        </div>
       </CardHeader>
       <CardContent>
         {recipes.length > 0 ? (

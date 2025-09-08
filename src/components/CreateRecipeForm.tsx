@@ -24,6 +24,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
 import { ScrollArea } from "./ui/scroll-area";
+import type { Recipe } from "@/types";
+import { useEffect } from "react";
 
 const recipeSchema = z.object({
   name: z.string().min(2, "Recipe name must be at least 2 characters."),
@@ -43,12 +45,14 @@ interface CreateRecipeFormProps {
   isOpen: boolean;
   onClose: () => void;
   onCreateRecipe: (data: RecipeFormValues) => void;
+  initialData?: Omit<Recipe, "id">;
 }
 
 export function CreateRecipeForm({
   isOpen,
   onClose,
   onCreateRecipe,
+  initialData,
 }: CreateRecipeFormProps) {
   const form = useForm<RecipeFormValues>({
     resolver: zodResolver(recipeSchema),
@@ -58,6 +62,19 @@ export function CreateRecipeForm({
       instructions: "",
     },
   });
+
+  useEffect(() => {
+    if (initialData) {
+      form.reset(initialData);
+    } else {
+      form.reset({
+        name: "",
+        ingredients: [{ name: "" }],
+        instructions: "",
+      });
+    }
+  }, [initialData, form, isOpen]);
+
 
   const { fields, append, remove } = useFieldArray({
     control: form.control,
@@ -80,7 +97,7 @@ export function CreateRecipeForm({
         <DialogHeader>
           <DialogTitle>Create a New Recipe</DialogTitle>
           <DialogDescription>
-            Add the details for your new culinary creation.
+            {initialData ? "Review and save your generated recipe." : "Add the details for your new culinary creation."}
           </DialogDescription>
         </DialogHeader>
         <div className="flex-grow overflow-hidden">

@@ -11,6 +11,7 @@ import { RecipeList } from "@/components/RecipeList";
 import { RecipeView } from "@/components/RecipeView";
 import { CreateRecipeForm } from "@/components/CreateRecipeForm";
 import { IntelligentSuggestions } from "@/components/IntelligentSuggestions";
+import { GenerateRecipeDialog } from "@/components/GenerateRecipeDialog";
 
 const initialRecipes: Recipe[] = [
   {
@@ -54,6 +55,8 @@ export default function MealPrepPalPage() {
   const [groceryList, setGroceryList] = useState<GroceryItem[]>(initialGroceryList);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [isCreateRecipeOpen, setCreateRecipeOpen] = useState(false);
+  const [isGenerateRecipeOpen, setGenerateRecipeOpen] = useState(false);
+  const [generatedRecipeData, setGeneratedRecipeData] = useState<Omit<Recipe, "id"> | undefined>(undefined);
 
   const handleAddGroceryItem = (name: string) => {
     if (name.trim() === "") return;
@@ -119,11 +122,18 @@ export default function MealPrepPalPage() {
     };
     setRecipes((prev) => [newRecipe, ...prev]);
     setCreateRecipeOpen(false);
+    setGeneratedRecipeData(undefined);
     toast({
       title: "Recipe Created!",
       description: `"${newRecipe.name}" has been added to your collection.`,
     });
   };
+  
+  const handleRecipeGenerated = (recipe: Omit<Recipe, "id">) => {
+    setGeneratedRecipeData(recipe);
+    setGenerateRecipeOpen(false);
+    setCreateRecipeOpen(true);
+  }
 
   return (
     <>
@@ -135,7 +145,8 @@ export default function MealPrepPalPage() {
               <RecipeList
                 recipes={recipes}
                 onSelectRecipe={setSelectedRecipe}
-                onOpenCreateRecipe={() => setCreateRecipeOpen(true)}
+                onOpenCreateRecipe={() => { setGeneratedRecipeData(undefined); setCreateRecipeOpen(true); }}
+                onOpenGenerateRecipe={() => setGenerateRecipeOpen(true)}
               />
               <IntelligentSuggestions
                 recipes={recipes}
@@ -166,8 +177,15 @@ export default function MealPrepPalPage() {
 
       <CreateRecipeForm
         isOpen={isCreateRecipeOpen}
-        onClose={() => setCreateRecipeOpen(false)}
+        onClose={() => { setCreateRecipeOpen(false); setGeneratedRecipeData(undefined); }}
         onCreateRecipe={handleCreateRecipe}
+        initialData={generatedRecipeData}
+      />
+
+      <GenerateRecipeDialog
+        isOpen={isGenerateRecipeOpen}
+        onClose={() => setGenerateRecipeOpen(false)}
+        onRecipeGenerated={handleRecipeGenerated}
       />
     </>
   );
