@@ -13,3 +13,9 @@ export interface Recipe {
   }[];
   instructions: string;
 }
+
+export interface PreviousGroceryList {
+    id: string;
+    date: Date;
+    items: GroceryItem[];
+}

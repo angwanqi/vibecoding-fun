@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import type { Recipe, GroceryItem } from "@/types";
+import type { Recipe, GroceryItem, PreviousGroceryList as PreviousGroceryListType } from "@/types";
 
 import { Header } from "@/components/Header";
 import { GroceryList } from "@/components/GroceryList";
@@ -12,6 +12,7 @@ import { RecipeView } from "@/components/RecipeView";
 import { CreateRecipeForm } from "@/components/CreateRecipeForm";
 import { GenerateRecipeDialog } from "@/components/GenerateRecipeDialog";
 import { NearbySupermarket } from "@/components/NearbySupermarket";
+import { PreviousGroceryLists } from "@/components/PreviousGroceryLists";
 
 const initialRecipes: Recipe[] = [
   {
@@ -57,6 +58,7 @@ export default function MealPrepPalPage() {
   const { toast } = useToast();
   const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
   const [groceryList, setGroceryList] = useState<GroceryItem[]>(initialGroceryList);
+  const [previousGroceryLists, setPreviousGroceryLists] = useState<PreviousGroceryListType[]>([]);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [isCreateRecipeOpen, setCreateRecipeOpen] = useState(false);
   const [isGenerateRecipeOpen, setGenerateRecipeOpen] = useState(false);
@@ -83,6 +85,15 @@ export default function MealPrepPalPage() {
   };
   
   const handleClearCompleted = () => {
+    const completedItems = groceryList.filter(item => item.completed);
+    if (completedItems.length > 0) {
+      const newList: PreviousGroceryListType = {
+        id: `pl-${Date.now()}`,
+        date: new Date(),
+        items: groceryList,
+      };
+      setPreviousGroceryLists(prev => [newList, ...prev]);
+    }
     setGroceryList(prev => prev.filter(item => !item.completed));
   }
 
@@ -139,19 +150,33 @@ export default function MealPrepPalPage() {
     setCreateRecipeOpen(true);
   }
 
+  const handleReAddAllItems = (items: GroceryItem[]) => {
+    const itemsToReAdd = items.map(item => ({...item, completed: false, id: `g${Date.now()}-${item.name}`}));
+    setGroceryList(prev => {
+        const existingNames = new Set(prev.map(i => i.name.toLowerCase()));
+        const uniqueNewItems = itemsToReAdd.filter(i => !existingNames.has(i.name.toLowerCase()));
+        return [...uniqueNewItems, ...prev];
+    });
+    toast({
+        title: "Items Re-added",
+        description: "Items from the previous list have been added back to your current grocery list."
+    });
+  }
+
   return (
     <>
       <div className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-grow p-4 md:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 space-y-8">
               <RecipeList
                 recipes={recipes}
                 onSelectRecipe={setSelectedRecipe}
                 onOpenCreateRecipe={() => { setGeneratedRecipeData(undefined); setCreateRecipeOpen(true); }}
                 onOpenGenerateRecipe={() => setGenerateRecipeOpen(true)}
               />
+              <PreviousGroceryLists lists={previousGroceryLists} onReAddAll={handleReAddAllItems} />
             </div>
 
             <div className="lg:col-span-1 lg:sticky lg:top-8 self-start">
