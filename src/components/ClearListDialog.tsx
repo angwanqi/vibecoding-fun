@@ -24,7 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Archive, MapPin } from "lucide-react";
 import type { SupermarketInfo } from "@/types";
 import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Skeleton } from "./ui/skeleton";
 import { Label } from "./ui/label";
 
@@ -58,6 +58,22 @@ export function ClearListDialog({
   });
 
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    // This is a workaround to make the Google Places Autocomplete dropdown
+    // clickable inside a ShadCN dialog. It moves the dropdown container
+    // into the form element when the dialog is open.
+    if (isOpen && formRef.current) {
+      const pacContainer = document.querySelector('.pac-container');
+      if (pacContainer) {
+        formRef.current.appendChild(pacContainer);
+        return () => {
+          document.body.appendChild(pacContainer);
+        }
+      }
+    }
+  }, [isOpen]);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -161,7 +177,7 @@ export function ClearListDialog({
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-4">
+          <form ref={formRef} onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-4">
             <FormField
               control={form.control}
               name="title"
