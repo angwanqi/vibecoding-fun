@@ -1,6 +1,6 @@
 "use client";
 
-import { History, RotateCcw } from "lucide-react";
+import { History, RotateCcw, ShoppingBasket } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { PreviousGroceryList, GroceryItem } from "@/types";
 import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 interface PreviousGroceryListsProps {
   lists: PreviousGroceryList[];
@@ -37,20 +38,26 @@ export function PreviousGroceryLists({
             <Accordion type="single" collapsible className="w-full">
               {lists.map((list) => (
                 <AccordionItem value={list.id} key={list.id}>
-                  <AccordionTrigger className="flex justify-between items-center">
-                     <span>
-                        {format(list.date, "MMMM d, yyyy 'at' h:mm a")}
-                     </span>
-                     <Badge variant="outline">{list.items.length} items</Badge>
+                  <AccordionTrigger>
+                    <div className="flex flex-col text-left">
+                        <span className="font-semibold">{list.title}</span>
+                        <span className="text-sm text-muted-foreground">
+                            {format(list.date, "MMMM d, yyyy")}
+                        </span>
+                    </div>
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <ShoppingBasket className="w-4 h-4" />
+                            <span>{list.supermarket}</span>
+                        </div>
                         <div className="flex flex-wrap gap-2">
                         {list.items.map((item) => (
                             <Badge
                                 key={item.id}
                                 variant={item.completed ? "default" : "secondary"}
-                                className={item.completed ? "line-through opacity-70" : ""}
+                                className={cn(item.completed ? "line-through opacity-70" : "", "font-normal")}
                             >
                                 {item.name}
                             </Badge>

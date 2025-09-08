@@ -15,7 +15,9 @@ export interface Recipe {
 }
 
 export interface PreviousGroceryList {
-    id: string;
-    date: Date;
-    items: GroceryItem[];
+  id: string;
+  title: string;
+  supermarket: string;
+  date: Date;
+  items: GroceryItem[];
 }

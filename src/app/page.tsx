@@ -13,6 +13,7 @@ import { CreateRecipeForm } from "@/components/CreateRecipeForm";
 import { GenerateRecipeDialog } from "@/components/GenerateRecipeDialog";
 import { NearbySupermarket } from "@/components/NearbySupermarket";
 import { PreviousGroceryLists } from "@/components/PreviousGroceryLists";
+import { format } from "date-fns";
 
 const initialRecipes: Recipe[] = [
   {
@@ -57,6 +58,8 @@ const initialGroceryList: GroceryItem[] = [
 const initialPreviousGroceryLists: PreviousGroceryListType[] = [
     {
       id: "pl1",
+      title: "Weekly Groceries",
+      supermarket: "Fresh Foods Market",
       date: new Date(new Date().setDate(new Date().getDate() - 2)),
       items: [
         { id: "pg1-1", name: "Chicken Thighs", completed: true },
@@ -67,6 +70,8 @@ const initialPreviousGroceryLists: PreviousGroceryListType[] = [
     },
     {
       id: "pl2",
+      title: "Laksa Night Prep",
+      supermarket: "SuperMart",
       date: new Date(new Date().setDate(new Date().getDate() - 7)),
       items: [
         { id: "pg2-1", name: "Prawns", completed: true },
@@ -111,9 +116,12 @@ export default function MealPrepPalPage() {
   const handleClearCompleted = () => {
     const completedItems = groceryList.filter(item => item.completed);
     if (completedItems.length > 0) {
+      const now = new Date();
       const newList: PreviousGroceryListType = {
         id: `pl-${Date.now()}`,
-        date: new Date(),
+        title: format(now, "MMMM d, yyyy"),
+        supermarket: "Unknown Supermarket",
+        date: now,
         items: groceryList,
       };
       setPreviousGroceryLists(prev => [newList, ...prev]);
