@@ -54,11 +54,35 @@ const initialGroceryList: GroceryItem[] = [
   { id: "g3", name: "Apples", completed: false },
 ];
 
+const initialPreviousGroceryLists: PreviousGroceryListType[] = [
+    {
+      id: "pl1",
+      date: new Date(new Date().setDate(new Date().getDate() - 2)),
+      items: [
+        { id: "pg1-1", name: "Chicken Thighs", completed: true },
+        { id: "pg1-2", name: "Soy Sauce", completed: true },
+        { id: "pg1-3", name: "Ginger", completed: true },
+        { id: "pg1-4", name: "Garlic", completed: false },
+      ],
+    },
+    {
+      id: "pl2",
+      date: new Date(new Date().setDate(new Date().getDate() - 7)),
+      items: [
+        { id: "pg2-1", name: "Prawns", completed: true },
+        { id: "pg2-2", name: "Coconut Milk", completed: true },
+        { id: "pg2-3", name: "Rice Noodles", completed: true },
+        { id: "pg2-4", name: "Tofu Puffs", completed: true },
+        { id: "pg2-5", name: "Bean Sprouts", completed: true },
+      ],
+    },
+  ];
+
 export default function MealPrepPalPage() {
   const { toast } = useToast();
   const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
   const [groceryList, setGroceryList] = useState<GroceryItem[]>(initialGroceryList);
-  const [previousGroceryLists, setPreviousGroceryLists] = useState<PreviousGroceryListType[]>([]);
+  const [previousGroceryLists, setPreviousGroceryLists] = useState<PreviousGroceryListType[]>(initialPreviousGroceryLists);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [isCreateRecipeOpen, setCreateRecipeOpen] = useState(false);
   const [isGenerateRecipeOpen, setGenerateRecipeOpen] = useState(false);
