@@ -14,10 +14,15 @@ export interface Recipe {
   instructions: string;
 }
 
+export interface SupermarketInfo {
+  name: string;
+  url: string;
+}
+
 export interface PreviousGroceryList {
-  id: string;
+  id:string;
   title: string;
-  supermarket: string;
+  supermarket: SupermarketInfo;
   date: Date;
   items: GroceryItem[];
 }

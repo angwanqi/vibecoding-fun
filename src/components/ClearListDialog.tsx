@@ -21,11 +21,18 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Archive } from "lucide-react";
+import { Archive, MapPin } from "lucide-react";
+import type { SupermarketInfo } from "@/types";
+import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
+import { useRef, useState } from "react";
+import { Skeleton } from "./ui/skeleton";
+import { Label } from "./ui/label";
+
 
 const formSchema = z.object({
   title: z.string().optional(),
-  supermarket: z.string().min(1, "Please enter the supermarket name."),
+  supermarketName: z.string().min(1, "Please enter the supermarket name."),
+  supermarketUrl: z.string().url("Invalid Google Maps URL").optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -33,9 +40,11 @@ type FormValues = z.infer<typeof formSchema>;
 interface ClearListDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (supermarket: string, title?: string) => void;
+  onSave: (supermarket: SupermarketInfo, title?: string) => void;
   itemCount: number;
 }
+
+const libraries: ("places" | "maps")[] = ["places", "maps"];
 
 export function ClearListDialog({
   isOpen,
@@ -43,18 +52,96 @@ export function ClearListDialog({
   onSave,
   itemCount,
 }: ClearListDialogProps) {
+  const { isLoaded, loadError } = useJsApiLoader({
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
+    libraries,
+  });
+
+  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",
-      supermarket: "",
+      supermarketName: "",
+      supermarketUrl: "",
     },
   });
 
   const onSubmit = (data: FormValues) => {
-    onSave(data.supermarket, data.title);
+    const supermarket: SupermarketInfo = {
+      name: data.supermarketName,
+      url: data.supermarketUrl || `https://maps.google.com/?q=${encodeURIComponent(data.supermarketName)}`,
+    }
+    onSave(supermarket, data.title);
     form.reset();
   };
+  
+  const handlePlaceChanged = () => {
+    if (autocompleteRef.current) {
+        const place = autocompleteRef.current.getPlace();
+        if (place && place.name) {
+            form.setValue("supermarketName", place.name);
+            if (place.url) {
+                form.setValue("supermarketUrl", place.url);
+            }
+        }
+    }
+  }
+
+  const renderSupermarketInput = () => {
+    if (loadError) {
+      return (
+        <FormField
+          control={form.control}
+          name="supermarketName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Supermarket</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g., Fresh Foods Market" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      )
+    }
+    if (!isLoaded) {
+      return (
+        <div className="space-y-2">
+            <Label>Supermarket</Label>
+            <Skeleton className="h-10 w-full" />
+        </div>
+      )
+    }
+    return (
+        <Autocomplete
+            onLoad={(ref) => autocompleteRef.current = ref}
+            onPlaceChanged={handlePlaceChanged}
+            options={{
+                types: ['supermarket', 'grocery_or_supermarket']
+            }}
+        >
+            <FormField
+              control={form.control}
+              name="supermarketName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Supermarket</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                        <Input placeholder="Search for a supermarket..." {...field} className="pl-9" />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </Autocomplete>
+    )
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => {
@@ -88,19 +175,7 @@ export function ClearListDialog({
                 </FormItem>
               )}
             />
-             <FormField
-              control={form.control}
-              name="supermarket"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Supermarket</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., Fresh Foods Market" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+             {renderSupermarketInput()}
             <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => { form.reset(); onClose();}}>
                     Cancel

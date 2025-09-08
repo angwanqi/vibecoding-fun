@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import type { Recipe, GroceryItem, PreviousGroceryList as PreviousGroceryListType } from "@/types";
+import type { Recipe, GroceryItem, PreviousGroceryList as PreviousGroceryListType, SupermarketInfo } from "@/types";
 
 import { Header } from "@/components/Header";
 import { GroceryList } from "@/components/GroceryList";
@@ -60,7 +60,7 @@ const initialPreviousGroceryLists: PreviousGroceryListType[] = [
     {
       id: "pl1",
       title: "Weekly Groceries",
-      supermarket: "Fresh Foods Market",
+      supermarket: { name: "Fresh Foods Market", url: "https://maps.google.com/?q=Fresh+Foods+Market" },
       date: new Date(new Date().setDate(new Date().getDate() - 2)),
       items: [
         { id: "pg1-1", name: "Chicken Thighs", completed: true },
@@ -72,7 +72,7 @@ const initialPreviousGroceryLists: PreviousGroceryListType[] = [
     {
       id: "pl2",
       title: "Laksa Night Prep",
-      supermarket: "SuperMart",
+      supermarket: { name: "SuperMart", url: "https://maps.google.com/?q=SuperMart" },
       date: new Date(new Date().setDate(new Date().getDate() - 7)),
       items: [
         { id: "pg2-1", name: "Prawns", completed: true },
@@ -115,14 +115,14 @@ export default function MealPrepPalPage() {
     setGroceryList((prev) => prev.filter((item) => item.id !== id));
   };
   
-  const handleSavePreviousList = (supermarket: string, title?: string) => {
+  const handleSavePreviousList = (supermarket: SupermarketInfo, title?: string) => {
     const completedItems = groceryList.filter(item => item.completed);
     if (completedItems.length > 0) {
       const now = new Date();
       const newList: PreviousGroceryListType = {
         id: `pl-${Date.now()}`,
         title: title || format(now, "MMMM d, yyyy 'List'"),
-        supermarket: supermarket || "Unknown Supermarket",
+        supermarket,
         date: now,
         items: groceryList.filter(item => item.completed), // only save completed
       };

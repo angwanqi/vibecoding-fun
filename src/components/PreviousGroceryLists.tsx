@@ -1,6 +1,6 @@
 "use client";
 
-import { History, RotateCcw, ShoppingBasket } from "lucide-react";
+import { History, RotateCcw, ShoppingBasket, ExternalLink } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -50,7 +50,16 @@ export function PreviousGroceryLists({
                     <div className="space-y-3">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                             <ShoppingBasket className="w-4 h-4" />
-                            <span>{list.supermarket}</span>
+                            <a 
+                                href={list.supermarket.url}
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="flex items-center gap-1 hover:underline text-primary"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <span>{list.supermarket.name}</span>
+                                <ExternalLink className="w-3 h-3"/>
+                            </a>
                         </div>
                         <div className="flex flex-wrap gap-2">
                         {list.items.map((item) => (

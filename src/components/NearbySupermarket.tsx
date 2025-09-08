@@ -27,6 +27,7 @@ const getMockSupermarkets = (
   { id: "sm4", name: "SuperMart", position: { lat: lat - 0.002, lng: - lng - 0.003 } },
 ];
 
+const libraries: ("places" | "maps")[] = ["places", "maps"];
 
 export function NearbySupermarket() {
   const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -37,6 +38,7 @@ export function NearbySupermarket() {
 
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
+    libraries,
   });
 
   const handleFetchLocation = () => {
