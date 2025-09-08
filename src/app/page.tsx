@@ -11,6 +11,7 @@ import { RecipeList } from "@/components/RecipeList";
 import { RecipeView } from "@/components/RecipeView";
 import { CreateRecipeForm } from "@/components/CreateRecipeForm";
 import { GenerateRecipeDialog } from "@/components/GenerateRecipeDialog";
+import { NearbySupermarket } from "@/components/NearbySupermarket";
 
 const initialRecipes: Recipe[] = [
   {
@@ -157,6 +158,7 @@ export default function MealPrepPalPage() {
                 onRemoveItem={handleRemoveGroceryItem}
                 onClearCompleted={handleClearCompleted}
               />
+              <NearbySupermarket />
             </div>
           </div>
         </main>
