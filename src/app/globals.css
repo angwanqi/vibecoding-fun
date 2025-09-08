@@ -77,5 +77,5 @@
 
 /* Fix for Google Places Autocomplete dropdown z-index issue in dialogs */
 .pac-container {
-    z-index: 1051 !important; /* Ensure it's above the dialog (z-50) */
+    z-index: 9999 !important; /* Ensure it's above all other elements */
 }
