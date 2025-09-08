@@ -74,8 +74,3 @@
     @apply bg-background text-foreground;
   }
 }
-
-/* Fix for Google Places Autocomplete dropdown z-index issue in dialogs */
-.pac-container {
-    z-index: 9999 !important; /* Ensure it's above all other elements */
-}

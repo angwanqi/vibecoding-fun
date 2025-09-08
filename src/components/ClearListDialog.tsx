@@ -61,17 +61,25 @@ export function ClearListDialog({
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    // This is a workaround to make the Google Places Autocomplete dropdown
-    // clickable inside a ShadCN dialog. It moves the dropdown container
-    // into the form element when the dialog is open.
-    if (isOpen && formRef.current) {
-      const pacContainer = document.querySelector('.pac-container');
-      if (pacContainer) {
-        formRef.current.appendChild(pacContainer);
-        return () => {
+    if (isOpen) {
+      const timer = setTimeout(() => {
+        const pacContainer = document.querySelector('.pac-container');
+        if (pacContainer && formRef.current) {
+          formRef.current.appendChild(pacContainer);
+          // This is to ensure the pac-container has the right z-index
+          pacContainer.setAttribute('style', 'z-index: 9999;');
+        }
+      }, 100); // A small delay to ensure the pac-container is rendered by Google Maps script
+  
+      return () => {
+        clearTimeout(timer);
+        const pacContainer = document.querySelector('.pac-container');
+        if (pacContainer) {
+          // Reset styles and move it back to body on cleanup to avoid issues
+          pacContainer.setAttribute('style', ''); 
           document.body.appendChild(pacContainer);
         }
-      }
+      };
     }
   }, [isOpen]);
 
