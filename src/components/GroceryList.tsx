@@ -16,10 +16,10 @@ interface GroceryListProps {
   onAddItem: (name: string) => void;
   onToggleItem: (id: string) => void;
   onRemoveItem: (id: string) => void;
-  onClearCompleted: () => void;
+  onOpenClearDialog: () => void;
 }
 
-export function GroceryList({ items, onAddItem, onToggleItem, onRemoveItem, onClearCompleted }: GroceryListProps) {
+export function GroceryList({ items, onAddItem, onToggleItem, onRemoveItem, onOpenClearDialog }: GroceryListProps) {
   const [newItemName, setNewItemName] = React.useState("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -85,7 +85,7 @@ export function GroceryList({ items, onAddItem, onToggleItem, onRemoveItem, onCl
       </CardContent>
       {completedItems.length > 0 && (
         <CardFooter>
-            <Button variant="outline" size="sm" className="w-full" onClick={onClearCompleted}>
+            <Button variant="outline" size="sm" className="w-full" onClick={onOpenClearDialog}>
                 <Trash2 className="w-4 h-4 mr-2" />
                 Clear Completed Items
             </Button>

@@ -56,8 +56,8 @@ export function PreviousGroceryLists({
                         {list.items.map((item) => (
                             <Badge
                                 key={item.id}
-                                variant={item.completed ? "default" : "secondary"}
-                                className={cn(item.completed ? "line-through opacity-70" : "", "font-normal")}
+                                variant={"secondary"}
+                                className={cn("font-normal")}
                             >
                                 {item.name}
                             </Badge>

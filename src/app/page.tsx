@@ -14,6 +14,7 @@ import { GenerateRecipeDialog } from "@/components/GenerateRecipeDialog";
 import { NearbySupermarket } from "@/components/NearbySupermarket";
 import { PreviousGroceryLists } from "@/components/PreviousGroceryLists";
 import { format } from "date-fns";
+import { ClearListDialog } from "@/components/ClearListDialog";
 
 const initialRecipes: Recipe[] = [
   {
@@ -65,7 +66,7 @@ const initialPreviousGroceryLists: PreviousGroceryListType[] = [
         { id: "pg1-1", name: "Chicken Thighs", completed: true },
         { id: "pg1-2", name: "Soy Sauce", completed: true },
         { id: "pg1-3", name: "Ginger", completed: true },
-        { id: "pg1-4", name: "Garlic", completed: false },
+        { id: "pg1-4", name: "Garlic", completed: true },
       ],
     },
     {
@@ -91,6 +92,7 @@ export default function MealPrepPalPage() {
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [isCreateRecipeOpen, setCreateRecipeOpen] = useState(false);
   const [isGenerateRecipeOpen, setGenerateRecipeOpen] = useState(false);
+  const [isClearListDialogOpen, setClearListDialogOpen] = useState(false);
   const [generatedRecipeData, setGeneratedRecipeData] = useState<Omit<Recipe, "id"> | undefined>(undefined);
 
   const handleAddGroceryItem = (name: string) => {
@@ -113,20 +115,25 @@ export default function MealPrepPalPage() {
     setGroceryList((prev) => prev.filter((item) => item.id !== id));
   };
   
-  const handleClearCompleted = () => {
+  const handleSavePreviousList = (supermarket: string, title?: string) => {
     const completedItems = groceryList.filter(item => item.completed);
     if (completedItems.length > 0) {
       const now = new Date();
       const newList: PreviousGroceryListType = {
         id: `pl-${Date.now()}`,
-        title: format(now, "MMMM d, yyyy"),
-        supermarket: "Unknown Supermarket",
+        title: title || format(now, "MMMM d, yyyy 'List'"),
+        supermarket: supermarket || "Unknown Supermarket",
         date: now,
-        items: groceryList,
+        items: groceryList.filter(item => item.completed), // only save completed
       };
       setPreviousGroceryLists(prev => [newList, ...prev]);
     }
     setGroceryList(prev => prev.filter(item => !item.completed));
+    setClearListDialogOpen(false);
+    toast({
+        title: "List Cleared",
+        description: "Completed items have been moved to your previous lists."
+    })
   }
 
   const handleAddIngredientsToGrocery = (ingredients: { name: string }[]) => {
@@ -217,7 +224,7 @@ export default function MealPrepPalPage() {
                 onAddItem={handleAddGroceryItem}
                 onToggleItem={handleToggleGroceryItem}
                 onRemoveItem={handleRemoveGroceryItem}
-                onClearCompleted={handleClearCompleted}
+                onOpenClearDialog={() => setClearListDialogOpen(true)}
               />
               <NearbySupermarket />
             </div>
@@ -243,6 +250,13 @@ export default function MealPrepPalPage() {
         isOpen={isGenerateRecipeOpen}
         onClose={() => setGenerateRecipeOpen(false)}
         onRecipeGenerated={handleRecipeGenerated}
+      />
+
+      <ClearListDialog
+        isOpen={isClearListDialogOpen}
+        onClose={() => setClearListDialogOpen(false)}
+        onSave={handleSavePreviousList}
+        itemCount={groceryList.filter(item => item.completed).length}
       />
     </>
   );
