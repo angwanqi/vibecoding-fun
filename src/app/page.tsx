@@ -16,32 +16,36 @@ import { NearbySupermarket } from "@/components/NearbySupermarket";
 const initialRecipes: Recipe[] = [
   {
     id: "1",
-    name: "Spaghetti Carbonara",
+    name: "Hainanese Chicken Rice",
     ingredients: [
-      { id: "i1", name: "200g Spaghetti" },
-      { id: "i2", name: "2 large eggs" },
-      { id: "i3", name: "100g Pancetta" },
-      { id: "i4", name: "50g Parmesan cheese" },
-      { id: "i5", name: "Black pepper" },
+      { id: "i1", name: "1 whole chicken" },
+      { id: "i2", name: "2 cups jasmine rice" },
+      { id: "i3", name: "4 cloves garlic, minced" },
+      { id: "i4", name: "1 inch ginger, grated" },
+      { id: "i5", name: "Pandan leaves (optional)" },
+      { id: "i6", name: "Chicken broth" },
+      { id: "i7", name: "For chili sauce: Red chilies, ginger, garlic, lime juice" },
     ],
     instructions:
-      "1. Cook spaghetti according to package directions.\n2. While pasta is cooking, fry pancetta in a pan until crisp.\n3. In a bowl, whisk eggs and grated Parmesan cheese.\n4. Drain pasta, reserving some pasta water. Quickly mix in the egg and cheese mixture, adding pasta water to create a creamy sauce.\n5. Stir in pancetta and season with black pepper.",
+      "1. Poach chicken in a pot of water with ginger and pandan leaves until cooked. Let it cool.\n2. Sauté garlic and ginger, then add rice and cook for a few minutes. Transfer to rice cooker, add chicken broth and cook.\n3. For chili sauce, blend red chilies, ginger, garlic, and lime juice.\n4. Chop the cooled chicken into pieces. Serve with the fragrant rice, chili sauce, and cucumber slices.",
   },
   {
     id: "2",
-    name: "Chicken & Veggie Stir-fry",
+    name: "Laksa",
     ingredients: [
-      { id: "i6", name: "2 Chicken breasts, sliced" },
-      { id: "i7", name: "1 Broccoli head, chopped" },
-      { id: "i8", name: "1 Bell pepper, sliced" },
-      { id: "i9", name: "1 Carrot, julienned" },
-      { id: "i10", name: "Soy sauce" },
-      { id: "i11", name: "Ginger & Garlic" },
+      { id: "i8", name: "Thick rice vermicelli" },
+      { id: "i9", name: "200g prawns, shelled" },
+      { id: "i10", name: "100g fish cakes, sliced" },
+      { id: "i11", name: "100g bean sprouts" },
+      { id: "i12", name: "1 cup coconut milk" },
+      { id: "i13", name: "Laksa paste" },
+      { id: "i14", name: "Hard-boiled eggs, halved" },
     ],
     instructions:
-      "1. Heat oil in a wok or large skillet over medium-high heat. Add chicken and cook until browned.\n2. Add broccoli, bell pepper, and carrot. Stir-fry for 5-7 minutes until tender-crisp.\n3. In a small bowl, mix soy sauce, minced ginger, and garlic. Pour over stir-fry and cook for another minute.\n4. Serve hot with rice or noodles.",
+      "1. Prepare laksa gravy by heating laksa paste in a pot. Add water or stock and bring to a boil.\n2. Stir in coconut milk and let it simmer. Do not boil.\n3. Cook the rice vermicelli according to package instructions. Blanch bean sprouts, prawns, and fish cakes.\n4. To assemble, place noodles in a bowl, top with prawns, fish cakes, bean sprouts, and a hard-boiled egg. Pour hot laksa gravy over everything. Garnish with laksa leaves.",
   },
 ];
+
 
 const initialGroceryList: GroceryItem[] = [
   { id: "g1", name: "Milk", completed: false },
